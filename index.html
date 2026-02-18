@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Goa - Travel India</title>
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    line-height:1.6;
+}
+
+/* NAVIGATION */
+nav{
+    background:#0d47a1;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+/* SECTIONS */
+section{
+    padding:50px 20px;
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#0d47a1;
+}
+
+/* HOME */
+.home{
+    background:url("https://upload.wikimedia.org/wikipedia/commons/4/4f/Baga_Beach_in_Goa.jpg") no-repeat center/cover;
+    color:white;
+    padding:120px 20px;
+}
+
+.logo-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-bottom:20px;
+}
+
+.logo-container img{
+    width:250px;
+    height:250px;
+    background:white;
+    padding:5px;
+}
+
+div {
+    text-align: center;  /* Centers the h1 and p inside the div */
+}
+
+/* PACKAGES */
+.section-title{
+    text-align:center;
+    margin-top:40px;
+    color:#0d47a1;
+}
+
+/* Horizontal Layout */
+.package-container{
+    display:flex;
+    gap:25px;
+    padding:40px;
+    overflow-x:auto;  /* Scroll horizontally if overflow */
+    scrollbar-width: thin; /* For Firefox */
+}
+
+.package-container::-webkit-scrollbar{
+    height:8px;
+}
+
+.package-container::-webkit-scrollbar-thumb{
+    background:#0d47a1;
+    border-radius:10px;
+}
+
+/* Card Design */
+.package-card{
+    min-width:250px; /* Keep fixed width */
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+    cursor:pointer;
+    transition:0.4s ease;
+    position:relative;
+    flex-shrink:0; /* Prevent shrinking in flex container */
+}
+
+.package-card:hover{
+    transform:translateY(-8px);
+}
+
+.package-card h3{
+    color:#0d47a1;
+    margin-bottom:5px;
+}
+
+.price{
+    color:#ff6f00;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* Hidden Details */
+.details{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    font-size:14px;
+    text-align:left;
+}
+
+/* Active Card Details */
+.package-card.active .details{
+    max-height:200px;
+}
+/* GALLERY */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.gallery img{
+    width:250px;
+    height:180px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.1);
+}
+
+/* BOOKING */
+form{
+    max-width:400px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, select{
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px;
+    border:none;
+    background:#0d47a1;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+.section-title{
+    text-align:center;
+    color:#0d47a1;
+    margin-top:40px;
+}
+
+/* Container: Horizontal Flex */
+.developer-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px; /* space between cards */
+    padding:40px;
+    flex-wrap: wrap; /* wrap on smaller screens */
+}
+
+/* Developer Card */
+.developer-card{
+    max-width:300px; /* Slightly smaller for horizontal layout */
+    background:white;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    border-radius:15px;
+    text-align:center;
+    transition: transform 0.3s ease;
+}
+
+.developer-card:hover{
+    transform: translateY(-8px);
+}
+
+/* Developer Images */
+.developer-card img{
+    width:120px; /* smaller for horizontal layout */
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* Responsive for small screens */
+@media(max-width:768px){
+    .developer-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .developer-card{
+        max-width:90%; /* Take most of screen width on mobile */
+    }
+
+    .developer-card img{
+        width:100px;
+        height:100px;
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .packages, .gallery{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    nav a{
+        display:block;
+        margin:10px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+    
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Booking</a>
+    <a href="#developer">Developer</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+    <div class="logo-container">
+        <!-- Replace src with actual logos provided by department -->
+        <img src="College Logo.png" alt="College Logo">
+        <img src="Department Logo.jpg" alt="Department Logo">
+    </div>
+    <h1>Welcome to Goa Travel Guide</h1>
+    <p>Discover the beaches, nightlife and culture of Goa, India</p>
+</section>
+<div>
+    <h1>Welcome to Goa Tourism</h1>
+    <p>Our college and department proudly present this travel website as part of our front-end development practical project. Discover top tourist spots, customized travel packages, and plan your dream trip with ease.</p>
+</div>
+<!-- PACKAGES -->
+<section id="packages">
+    <h2>Travel Packages</h2>
+
+    <div class="package-container">
+
+        <!-- Package 1 -->
+        <div class="package-card" onclick="toggleDetails('p1')">
+            <h3>Beach Explorer - ₹8,999</h3>
+            <img src="Calangute Beach Goa.png">
+            <div class="package-details" id="p1">
+                <p>✔ 2 Nights Stay</p>
+                <p>✔ Baga & Calangute Beach Visit</p>
+                <p>✔ Breakfast Included</p>
+                <p>✔ Free Water Sports</p>
+            </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="package-card" onclick="toggleDetails('p2')">
+            <h3>Adventure Tour - ₹10,999</h3>
+            <img src="Dudhsagar Falls Goa.png">
+            <div class="package-details" id="p2">
+                <p>✔ Dudhsagar Waterfall Trip</p>
+                <p>✔ Trekking</p>
+                <p>✔ Jeep Safari</p>
+                <p>✔ 3 Days / 2 Nights</p>
+            </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="package-card" onclick="toggleDetails('p3')">
+            <h3>Heritage Visit - ₹7,999</h3>
+            <img src="Basilica of Bom Jesus Goa.png">
+            <div class="package-details" id="p3">
+                <p>✔ Basilica of Bom Jesus</p>
+                <p>✔ Old Goa Churches</p>
+                <p>✔ Museum Entry</p>
+                <p>✔ 1 Night Stay</p>
+            </div>
+        </div>
+
+        <!-- Package 4 -->
+        <div class="package-card" onclick="toggleDetails('p4')">
+            <h3>Luxury Retreat - ₹15,999</h3>
+            <img src="Goa Sunset.png">
+            <div class="package-details" id="p4">
+                <p>✔Goa Sunset</p>
+                <p>✔ Private Beach Access</p>
+                <p>✔ Spa & Dinner</p>
+                <p>✔ Sunset:6:00 to 6:30 </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- GALLERY -->
+<section id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+        <img src="Goa Sunset.png">
+        <img src="Calangute Beach Goa.png">
+        <img src="Dudhsagar Falls Goa.png">
+        <img src="Basilica of Bom Jesus Goa.png">
+        <img src="Fontainhas.jpg">
+        <img src="Chruch.jpg">
+        <img src="Beach.jpg">
+        <img src="Malvan Water Sports.jpg">
+        <img src="Anjuna Market.jpg">
+        <img src="Panji.jpg">
+        <img src="B.jpg">
+        <img src="A.jpg">
+        <img src="S.jpg">
+        <img src="C.jpg">
+
+
+
+
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+    <h2>Book Your Package</h2>
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email">
+        <select id="package">
+            <option value="">Select Package</option>
+            <option>Beach Explorer</option>
+            <option>Adventure Package</option>
+            <option>Heritage Tour</option>
+            <option>Luxury Retreat</option>
+        </select>
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+<!-- DEVELOPER -->
+<section id="developer">
+    <h2>Developer Information</h2>
+
+    <div class="developer-container">
+
+        <!-- Developer 1 -->
+        <div class="developer-card">
+            <img src="Harshal.jpg">
+            <div class="Harshal.jpg">
+                <div class="hair1"></div>
+                <div class="eye1 left-eye1"></div>
+                <div class="eye1 right-eye1"></div>
+                <div class="smile1"></div>
+            </div>
+            <h3>Harshal Jain</h3>
+            <p><strong>Roll No:</strong> 40</p>
+            <p><strong>Class:</strong> TYCO-6K</p>
+            <p>Diploma in Computer Engineering</p>
+        </div>
+
+        <!-- Developer 2 -->
+        <div class="developer-card">
+            <div class="photo2">
+                <img src="Gaurav.jpg">
+                <div class="hair2"></div>
+                <div class="eye2 left-eye2"></div>
+                <div class="eye2 right-eye2"></div>
+                <div class="smile2"></div>
+            </div>
+            <h3>Gaurav Padvi</h3>
+            <p><strong>Roll No:</strong> 43</p>
+            <p><strong>Class:</strong> TYCO-6K</p>
+            <p>Diploma in Computer Engineering</p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function validateForm(){
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let package = document.getElementById("package").value;
+
+    if(name=="" || email=="" || package==""){
+        alert("Please fill all details!");
+        return false;
+    }
+    alert("Booking Successful! Thank you for choosing Goa.");
+    return true;
+}
+</script>
+
+</body>
+</html>
